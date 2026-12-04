@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>tattoosbyjenna — Quiet Giant · San Diego</title>
+    <meta name="description" content="tattoosbyjenna at Quiet Giant in San Diego. Bespoke fine line, micro-realism, blackwork, and ornamental tattoos by appointment only." />
+    <meta property="og:title" content="tattoosbyjenna — Quiet Giant · San Diego" />
+    <meta property="og:description" content="tattoosbyjenna at Quiet Giant in San Diego. Bespoke fine line, micro-realism, blackwork, and ornamental tattoos by appointment only." />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('tattoosbyjenna-theme');
+          document.documentElement.dataset.theme = saved === 'orange' ? 'orange' : 'noir';
+        } catch (e) {
+          document.documentElement.dataset.theme = 'noir';
+        }
+      })();
+    </script>
+  </head>
+  <body class="font-mono antialiased bg-[var(--theme-canvas)] text-[var(--theme-ink)] selection:bg-[#0A0A0A] selection:text-[var(--theme-accent)]">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
+

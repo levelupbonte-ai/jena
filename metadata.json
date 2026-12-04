@@ -1,0 +1,6 @@
+{
+  "name": "Superdesign®",
+  "description": "Transform your brand with AI-driven strategy, bold interface design, and cutting-edge development.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
