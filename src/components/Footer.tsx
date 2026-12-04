@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Check } from 'lucide-react';
 import { SOCIAL_LINKS } from '../data/siteData';
 import { getThemeLogoSrc, SiteTheme } from '../utils/theme';
+import { LevelUpBuiltBy } from './LevelUpBuiltBy';
 
 interface FooterProps {
   theme: SiteTheme;
@@ -59,7 +60,7 @@ export const Footer: React.FC<FooterProps> = ({ theme, onNavigate }) => {
           <div className="font-mono font-bold uppercase text-sm text-[var(--theme-ink)]">
             © 2026 Quiet Giant · Tattoos by Jenna · San Diego. By Appointment Only.
           </div>
-          <div className="flex flex-wrap gap-6 md:gap-8">
+          <div className="flex flex-wrap items-center justify-end gap-6 md:gap-8 self-end md:self-auto">
             {SOCIAL_LINKS.map((link) => {
               const isInternal = link.href.startsWith('/');
               return (
@@ -82,6 +83,9 @@ export const Footer: React.FC<FooterProps> = ({ theme, onNavigate }) => {
                 </a>
               );
             })}
+            <span className="font-mono text-sm text-[var(--theme-ink)]">
+              <LevelUpBuiltBy source="jenna.levelstudio.page" />
+            </span>
           </div>
         </div>
       </div>
