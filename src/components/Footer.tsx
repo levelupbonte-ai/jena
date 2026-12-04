@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import { Check } from 'lucide-react';
+import React from 'react';
+import { ArrowRight } from 'lucide-react';
 import { SOCIAL_LINKS } from '../data/siteData';
 import { getThemeLogoSrc, SiteTheme } from '../utils/theme';
 import { LevelUpBuiltBy } from './LevelUpBuiltBy';
@@ -10,20 +10,6 @@ interface FooterProps {
 }
 
 export const Footer: React.FC<FooterProps> = ({ theme, onNavigate }) => {
-  const [copied, setCopied] = useState(false);
-
-  const handleCopyEmail = async () => {
-    try {
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        await navigator.clipboard.writeText('booking@tattoosbyjenna.com');
-      }
-      setCopied(true);
-      window.setTimeout(() => setCopied(false), 2400);
-    } catch {
-      onNavigate('/book');
-    }
-  };
-
   return (
     <footer className="bg-[var(--theme-canvas)] pt-20 pb-10 text-[var(--theme-ink)] border-t-2 border-[#0A0A0A] transition-colors duration-200">
       <div className="container mx-auto px-4 md:px-8">
@@ -39,21 +25,17 @@ export const Footer: React.FC<FooterProps> = ({ theme, onNavigate }) => {
           <h2 className="font-serif text-[10vw] md:text-[8.5vw] leading-none font-extrabold uppercase tracking-[-0.04em] mb-8 text-[var(--theme-ink)]">
             Book Now
           </h2>
-          <button
-            type="button"
-            onClick={handleCopyEmail}
-            aria-label="Copy email address booking@tattoosbyjenna.com"
-            className="inline-flex items-center justify-center gap-3 px-8 md:px-12 py-4 bg-[#0A0A0A] text-[var(--theme-on-dark)] rounded-full font-mono text-base md:text-xl uppercase hover:scale-105 transition-transform duration-200 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0A0A0A]"
+          <a
+            href="/book"
+            onClick={(e) => {
+              e.preventDefault();
+              onNavigate('/book');
+            }}
+            className="group inline-flex items-center justify-center gap-3 px-10 md:px-14 py-4 bg-[#0A0A0A] text-[var(--theme-on-dark)] rounded-full font-mono text-base md:text-xl font-bold uppercase tracking-wider border-2 border-[#0A0A0A] hover:bg-[var(--theme-on-dark)] hover:text-[#0A0A0A] hover:scale-105 transition-all duration-200 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0A0A0A] whitespace-nowrap"
           >
-            {copied ? (
-              <>
-                <Check className="w-5 h-5 text-[var(--theme-accent)]" aria-hidden="true" />
-                <span>Email copied</span>
-              </>
-            ) : (
-              <span>booking@tattoosbyjenna.com</span>
-            )}
-          </button>
+            <span>Book</span>
+            <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" aria-hidden="true" />
+          </a>
         </div>
 
         <div className="flex flex-col md:flex-row justify-between items-start md:items-end mt-20 border-t-2 border-[#0A0A0A] pt-8 gap-6">

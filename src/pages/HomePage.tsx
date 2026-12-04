@@ -1,13 +1,23 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
-import { ArrowRight, ArrowUpRight, X } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Volume2, VolumeX, X } from 'lucide-react';
 import { AGENCY_SERVICES, PROJECTS, ProjectItem } from '../data/siteData';
 
 interface HomePageProps {
   onNavigate: (path: string) => void;
 }
 
+const HERO_VIDEO_SRC =
+  '/assets/aistudio/savefromins.com_Happy_International_Women_s_Day._Girlhood_is_the_best._Much_of_my_carrier_I_have_been_the_only_girl_in_the_shop__but_that_didn_t_make_me_quit__ever._I_m_still_growing__still_pushing._Thankful_for_al_e8458eb5.mp4';
+
 const STYLE_FILTERS = ['All', 'Fine Line', 'Micro-Realism', 'Blackwork', 'Ornamental'] as const;
+
+const HERO_TATTOO_STYLES = [
+  { number: '01', name: 'Fine Line', detail: 'Single Needle · Botanical' },
+  { number: '02', name: 'Micro-Realism', detail: 'Portraits · Chiaroscuro' },
+  { number: '03', name: 'Blackwork', detail: 'Engraving · High Contrast' },
+  { number: '04', name: 'Ornamental', detail: 'Filigree · Body Flow' },
+] as const;
 
 const STYLE_PREVIEW_IMAGE: Record<string, string> = {
   '01': PROJECTS[0].image,
@@ -20,6 +30,8 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
   const [activeCategory, setActiveCategory] = useState<string>('All');
   const [activeStyleNumber, setActiveStyleNumber] = useState<string>('01');
   const [lightboxPiece, setLightboxPiece] = useState<ProjectItem | null>(null);
+  const [isMuted, setIsMuted] = useState<boolean>(true);
+  const videoRef = useRef<HTMLVideoElement | null>(null);
 
   const visiblePieces = useMemo(() => {
     if (activeCategory === 'All') {
@@ -44,24 +56,54 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [lightboxPiece]);
 
+  const handleToggleMute = () => {
+    const nextMuted = !isMuted;
+    setIsMuted(nextMuted);
+    if (videoRef.current) {
+      videoRef.current.muted = nextMuted;
+      if (videoRef.current.paused) {
+        videoRef.current.play().catch(() => {
+          // Ignore autoplay restriction errors
+        });
+      }
+    }
+  };
+
+  const handleHeroStyleSelect = (styleNumber: string) => {
+    setActiveStyleNumber(styleNumber);
+    const section = document.getElementById('signature-styles');
+    if (section) {
+      section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    } else {
+      onNavigate(`/styles?style=${styleNumber}`);
+    }
+  };
+
   return (
     <main className="min-h-screen bg-[var(--theme-canvas)] text-[var(--theme-ink)] overflow-x-clip transition-colors duration-200">
       {/* 1. Editorial Magazine Cover Hero */}
       <section className="relative pt-24 md:pt-28 pb-16 md:pb-24 px-4 md:px-8">
         <div className="container mx-auto">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-stretch">
-            {/* Left: Large Cinematic Editorial Portrait */}
+            {/* Left: Large Cinematic Editorial Video Reel */}
             <motion.div
               data-testid="hero-image-slot"
               initial={{ opacity: 0, y: 22 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.75, ease: [0.16, 1, 0.3, 1] }}
-              className="lg:col-span-6 relative group rounded-[28px] overflow-hidden border-2 border-[#0A0A0A] bg-[#0A0A0A] min-h-[460px] sm:min-h-[540px] lg:min-h-[630px] shadow-[0_30px_70px_rgba(10,10,10,0.22)]"
+              className="lg:col-span-6 relative group rounded-[28px] overflow-hidden border-2 border-[#0A0A0A] bg-[#0A0A0A] min-h-[480px] sm:min-h-[560px] lg:min-h-[640px] shadow-[0_30px_70px_rgba(10,10,10,0.22)]"
             >
-              <img
-                src="/assets/aistudio/image_d145ad8e.png"
-                alt="Jenna — Founder and tattoo artist at Quiet Giant San Diego"
-                className="absolute inset-0 w-full h-full object-cover object-[center_26%] transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+              <video
+                ref={videoRef}
+                src={HERO_VIDEO_SRC}
+                poster="/assets/aistudio/image_d145ad8e.png"
+                autoPlay
+                loop
+                muted={isMuted}
+                playsInline
+                preload="metadata"
+                aria-label="Jenna — Quiet Giant Tattoo Studio San Diego editorial reel"
+                className="absolute inset-0 w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.02]"
               />
               {/* Cinematic Bottom Editorial Scrim */}
               <div
@@ -69,7 +111,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
                 className="absolute inset-0 bg-gradient-to-t from-[#0A0A0A]/90 via-[#0A0A0A]/20 to-transparent pointer-events-none"
               />
 
-              {/* Clean Unboxed Editorial Caption */}
+              {/* Clean Unboxed Editorial Caption + Audio & Portfolio Controls */}
               <div className="absolute inset-x-0 bottom-0 p-6 md:p-8 flex items-end justify-between gap-4">
                 <div>
                   <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-[var(--theme-accent)] font-bold">
@@ -79,29 +121,35 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
                     Private Fine-Art Tattoo Atelier
                   </p>
                 </div>
-                <button
-                  type="button"
-                  onClick={() => onNavigate('/gallery')}
-                  aria-label="Explore portfolio gallery"
-                  className="w-12 h-12 rounded-full bg-[var(--theme-on-dark)] text-[#0A0A0A] flex items-center justify-center shrink-0 hover:bg-[var(--theme-accent)] transition-colors duration-200 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
-                >
-                  <ArrowUpRight className="w-5 h-5" aria-hidden="true" />
-                </button>
+
+                <div className="flex items-center gap-2.5 shrink-0">
+                  <button
+                    type="button"
+                    onClick={handleToggleMute}
+                    aria-label={isMuted ? 'Unmute video' : 'Mute video'}
+                    className="w-11 h-11 rounded-full bg-[#0A0A0A]/80 text-white border border-white/25 flex items-center justify-center hover:bg-[var(--theme-accent)] hover:text-[#0A0A0A] hover:border-[var(--theme-accent)] transition-colors duration-200 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                  >
+                    {isMuted ? (
+                      <VolumeX className="w-4 h-4" aria-hidden="true" />
+                    ) : (
+                      <Volume2 className="w-4 h-4" aria-hidden="true" />
+                    )}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => onNavigate('/gallery')}
+                    aria-label="Explore portfolio gallery"
+                    className="w-11 h-11 rounded-full bg-[var(--theme-on-dark)] text-[#0A0A0A] flex items-center justify-center hover:bg-[var(--theme-accent)] transition-colors duration-200 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                  >
+                    <ArrowUpRight className="w-5 h-5" aria-hidden="true" />
+                  </button>
+                </div>
               </div>
             </motion.div>
 
-            {/* Right: Monumental Editorial Typography & Action Hierarchy */}
+            {/* Right: Monumental Editorial Typography, Actions & Tattoo Styles */}
             <div className="lg:col-span-6 flex flex-col justify-between py-2 lg:py-4">
               <div>
-                <motion.p
-                  initial={{ opacity: 0, y: 12 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-                  className="font-mono text-xs uppercase tracking-[0.22em] font-bold text-[var(--theme-ink)]/75 mb-6"
-                >
-                  Custom Ink · By Appointment Only · North Park
-                </motion.p>
-
                 <motion.h1
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
@@ -153,31 +201,33 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
                 </motion.div>
               </div>
 
-              {/* Clean Architectural Proof Row — Zero Pills, Zero Boxes */}
-              <div className="mt-12 pt-7 border-t-2 border-[#0A0A0A] grid grid-cols-3 gap-4 sm:gap-8">
-                <div>
-                  <div className="font-serif text-2xl sm:text-3xl font-extrabold tabular-nums text-[var(--theme-ink)]">
-                    2,400+
-                  </div>
-                  <div className="font-mono text-[11px] uppercase tracking-wider text-[var(--theme-ink)]/75 mt-1 font-bold">
-                    Signed Pieces
-                  </div>
-                </div>
-                <div>
-                  <div className="font-serif text-2xl sm:text-3xl font-extrabold tabular-nums text-[var(--theme-ink)]">
-                    1-of-1
-                  </div>
-                  <div className="font-mono text-[11px] uppercase tracking-wider text-[var(--theme-ink)]/75 mt-1 font-bold">
-                    Original Art
-                  </div>
-                </div>
-                <div>
-                  <div className="font-serif text-2xl sm:text-3xl font-extrabold tabular-nums text-[var(--theme-ink)]">
-                    24h
-                  </div>
-                  <div className="font-mono text-[11px] uppercase tracking-wider text-[var(--theme-ink)]/75 mt-1 font-bold">
-                    Consult Reply
-                  </div>
+              {/* Signature Tattoo Styles Index — Clean Architectural 2x2 Grid */}
+              <div className="mt-12 pt-7 border-t-2 border-[#0A0A0A]">
+                <p className="font-mono text-[11px] uppercase tracking-[0.22em] font-bold text-[var(--theme-ink)]/70 mb-5">
+                  Tattoo Styles
+                </p>
+                <div className="grid grid-cols-2 gap-x-6 gap-y-5" data-testid="hero-styles-grid">
+                  {HERO_TATTOO_STYLES.map((item) => (
+                    <button
+                      key={item.number}
+                      type="button"
+                      onClick={() => handleHeroStyleSelect(item.number)}
+                      className="group text-left cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0A0A0A]"
+                    >
+                      <div className="flex items-center justify-between gap-2 border-b border-[#0A0A0A]/20 pb-2 group-hover:border-[#0A0A0A] transition-colors">
+                        <span className="font-serif text-lg sm:text-xl font-extrabold uppercase tracking-tight text-[var(--theme-ink)]">
+                          {item.name}
+                        </span>
+                        <ArrowUpRight
+                          className="w-4 h-4 text-[var(--theme-ink)]/60 group-hover:text-[var(--theme-ink)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform shrink-0"
+                          aria-hidden="true"
+                        />
+                      </div>
+                      <p className="font-mono text-[11px] uppercase text-[var(--theme-ink)]/75 mt-1.5 font-bold">
+                        {item.detail}
+                      </p>
+                    </button>
+                  ))}
                 </div>
               </div>
             </div>
@@ -285,7 +335,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
       </section>
 
       {/* 3. Interactive Signature Styles Preview (On Theme Canvas) */}
-      <section className="py-16 md:py-24 px-4 md:px-8 border-t-2 border-[#0A0A0A]">
+      <section id="signature-styles" className="scroll-mt-24 py-16 md:py-24 px-4 md:px-8 border-t-2 border-[#0A0A0A]">
         <div className="container mx-auto">
           <div className="mb-12">
             <p className="font-mono text-xs uppercase tracking-[0.22em] font-bold text-[var(--theme-ink)]/70 mb-3">
