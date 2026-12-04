@@ -5,6 +5,7 @@ import {
   EDITORIAL_LOOKBOOK,
   HOME_SERVICES,
   PROJECTS,
+  STUDIO_BOOTH_PHOTOS,
   TEAM_MEMBERS,
 } from '../data/siteData.ts';
 import {
@@ -184,8 +185,9 @@ test('mediaProtection blocks save/inspect/print shortcuts while preserving edita
   assert.equal(isEditableElement({ tagName: 'IMG' } as unknown as EventTarget), false);
 });
 
-test('tattoo studio catalog integrity: 6 projects, 5 lookbook editorials, 5 styles, 4 resident artists', () => {
-  assert.equal(PROJECTS.length, 6);
+test('tattoo studio catalog integrity: 8 real projects, 2 booth photos, 5 lookbook editorials, 5 styles, 4 resident artists', () => {
+  assert.equal(PROJECTS.length, 8);
+  assert.equal(STUDIO_BOOTH_PHOTOS.length, 2);
   assert.equal(EDITORIAL_LOOKBOOK.length, 5);
   assert.equal(HOME_SERVICES.length, 4);
   assert.equal(AGENCY_SERVICES.length, 5);
@@ -196,9 +198,14 @@ test('tattoo studio catalog integrity: 6 projects, 5 lookbook editorials, 5 styl
     assert.ok(!ids.has(project.id), `Duplicate project id ${project.id}`);
     ids.add(project.id);
     assert.ok(
-      project.image.startsWith('/assets/aistudio/') || project.image.startsWith('/src/assets/images/tattoo_'),
-      `Expected local studio asset for project ${project.id}, got ${project.image}`
+      project.image.startsWith('/assets/aistudio/'),
+      `Expected real uploaded tattoo photo for project ${project.id}, got ${project.image}`
     );
+    if (project.galleryImages) {
+      for (const extra of project.galleryImages) {
+        assert.ok(extra.startsWith('/assets/aistudio/'));
+      }
+    }
     assert.ok(project.details.length >= 3, `Expected at least 3 details for project ${project.id}`);
     assert.ok(project.artist.length > 0);
     assert.ok(project.placement.length > 0);
@@ -207,5 +214,9 @@ test('tattoo studio catalog integrity: 6 projects, 5 lookbook editorials, 5 styl
   for (const frame of EDITORIAL_LOOKBOOK) {
     assert.ok(frame.image.startsWith('/assets/aistudio/'));
     assert.ok(frame.title.length > 0);
+  }
+
+  for (const booth of STUDIO_BOOTH_PHOTOS) {
+    assert.ok(booth.image.startsWith('/assets/aistudio/'));
   }
 });

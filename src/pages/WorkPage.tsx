@@ -92,7 +92,7 @@ export const WorkPage: React.FC<WorkPageProps> = ({ onNavigate }) => {
                         setFailedImages((prev) => ({ ...prev, [project.id]: true }))
                       }
                       containerClassName="relative w-full h-full"
-                      className="w-full h-full object-cover object-[center_20%] transition-transform duration-500 group-hover:scale-105"
+                      className={`w-full h-full object-cover ${project.objectPosition ?? 'object-[center_20%]'} transition-transform duration-500 group-hover:scale-105`}
                     />
                   )}
 
@@ -188,7 +188,25 @@ export const WorkDetailPage: React.FC<WorkDetailPageProps> = ({ projectId, onNav
             />
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-3 border-x-2 border-b-2 border-[#0A0A0A] bg-[var(--theme-canvas)]">
+          {project.galleryImages && project.galleryImages.length > 0 && (
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mt-4">
+              {project.galleryImages.map((imgSrc, angleIdx) => (
+                <div
+                  key={imgSrc}
+                  className="border-2 border-[#0A0A0A] overflow-hidden bg-[#0A0A0A] aspect-[4/5]"
+                >
+                  <ProtectedImage
+                    src={imgSrc}
+                    alt={`${project.title} — detail view ${angleIdx + 2}`}
+                    containerClassName="relative w-full h-full"
+                    className="w-full h-full object-cover object-center"
+                  />
+                </div>
+              ))}
+            </div>
+          )}
+
+          <div className="grid grid-cols-1 sm:grid-cols-3 border-2 border-[#0A0A0A] mt-4 bg-[var(--theme-canvas)]">
             <div className="p-6 border-b-2 sm:border-b-0 sm:border-r-2 border-[#0A0A0A]">
               <div className="font-mono text-xs uppercase text-[var(--theme-ink)]/65">Resident Artist</div>
               <div className="font-serif text-2xl uppercase mt-2">{project.artist}</div>

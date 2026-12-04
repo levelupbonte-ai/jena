@@ -49,22 +49,23 @@ const FLASH_STICKERS = [
 ] as const;
 
 const STYLE_PREVIEW_IMAGE: Record<string, string> = {
-  '01': PROJECTS[1].image,
-  '02': PROJECTS[4].image,
-  '03': PROJECTS[0].image,
-  '04': PROJECTS[3].image,
+  '01': '/assets/aistudio/image_c8c14063.png',
+  '02': '/assets/aistudio/image_dee79c42.png',
+  '03': '/assets/aistudio/image_c9eca289.png',
+  '04': '/assets/aistudio/image_9cb9a9f0.png',
 };
 
 export const HomePage: React.FC<HomePageProps> = ({ theme, onNavigate }) => {
   const [activeCategory, setActiveCategory] = useState<string>('All');
   const [activeStyleNumber, setActiveStyleNumber] = useState<string>('01');
   const [lightboxPiece, setLightboxPiece] = useState<ProjectItem | null>(null);
+  const [activeLightboxImage, setActiveLightboxImage] = useState<string>('');
 
   const heroImageSrc = getThemeHeroImageSrc(theme);
 
   const visiblePieces = useMemo(() => {
     if (activeCategory === 'All') {
-      return PROJECTS;
+      return PROJECTS.slice(0, 6);
     }
     return PROJECTS.filter((piece) => piece.category === activeCategory);
   }, [activeCategory]);
@@ -76,6 +77,7 @@ export const HomePage: React.FC<HomePageProps> = ({ theme, onNavigate }) => {
 
   useEffect(() => {
     if (!lightboxPiece) return;
+    setActiveLightboxImage(lightboxPiece.image);
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
         setLightboxPiece(null);
@@ -290,7 +292,7 @@ export const HomePage: React.FC<HomePageProps> = ({ theme, onNavigate }) => {
                     src={piece.image}
                     alt={`${piece.title} — ${piece.category} tattoo on ${piece.placement}`}
                     containerClassName="absolute inset-0 w-full h-full"
-                    className="w-full h-full object-cover object-[center_22%] transition-transform duration-700 ease-out group-hover:scale-105"
+                    className={`w-full h-full object-cover ${piece.objectPosition ?? 'object-[center_22%]'} transition-transform duration-700 ease-out group-hover:scale-105`}
                   />
 
                   <div
@@ -615,13 +617,44 @@ export const HomePage: React.FC<HomePageProps> = ({ theme, onNavigate }) => {
                 <X className="w-5 h-5" aria-hidden="true" />
               </button>
 
-              <div className="md:col-span-7 bg-black aspect-[4/3] md:aspect-auto">
-                <ProtectedImage
-                  src={lightboxPiece.image}
-                  alt={lightboxPiece.title}
-                  containerClassName="relative w-full h-full"
-                  className="w-full h-full object-cover object-[center_22%]"
-                />
+              <div className="md:col-span-7 bg-black flex flex-col">
+                <div className="flex-1 min-h-[300px] sm:min-h-[420px] relative">
+                  <ProtectedImage
+                    src={activeLightboxImage || lightboxPiece.image}
+                    alt={lightboxPiece.title}
+                    containerClassName="absolute inset-0 w-full h-full"
+                    className="w-full h-full object-cover object-[center_22%]"
+                  />
+                </div>
+                {lightboxPiece.galleryImages && lightboxPiece.galleryImages.length > 0 && (
+                  <div className="p-3 bg-[#0A0A0A] border-t border-white/15 flex items-center gap-2.5 overflow-x-auto">
+                    {[lightboxPiece.image, ...lightboxPiece.galleryImages].map((imgSrc, imgIdx) => {
+                      const currentSrc = activeLightboxImage || lightboxPiece.image;
+                      const isCurrent = currentSrc === imgSrc;
+                      return (
+                        <button
+                          key={imgSrc}
+                          type="button"
+                          onClick={() => setActiveLightboxImage(imgSrc)}
+                          aria-label={`View angle ${imgIdx + 1} of ${lightboxPiece.title}`}
+                          aria-pressed={isCurrent}
+                          className={`relative w-16 h-16 rounded-xl overflow-hidden border-2 shrink-0 transition-all cursor-pointer ${
+                            isCurrent
+                              ? 'border-[var(--theme-accent)] opacity-100'
+                              : 'border-white/20 opacity-60 hover:opacity-100'
+                          }`}
+                        >
+                          <ProtectedImage
+                            src={imgSrc}
+                            alt={`${lightboxPiece.title} angle ${imgIdx + 1}`}
+                            containerClassName="relative w-full h-full"
+                            className="w-full h-full object-cover object-center"
+                          />
+                        </button>
+                      );
+                    })}
+                  </div>
+                )}
               </div>
 
               <div className="md:col-span-5 p-6 md:p-8 flex flex-col justify-between gap-6">

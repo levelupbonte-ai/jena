@@ -1,5 +1,11 @@
 import React from 'react';
-import { ABOUT_STATS, AGENCY_VALUES, EDITORIAL_LOOKBOOK, TEAM_MEMBERS } from '../data/siteData';
+import {
+  ABOUT_STATS,
+  AGENCY_VALUES,
+  EDITORIAL_LOOKBOOK,
+  STUDIO_BOOTH_PHOTOS,
+  TEAM_MEMBERS,
+} from '../data/siteData';
 import { ProtectedImage } from '../components/ProtectedImage';
 import { TeamPortrait } from '../components/TeamPortrait';
 
@@ -31,6 +37,32 @@ export const AboutPage: React.FC = () => {
               Every piece blends bespoke drawing, pure vegan black ink, and spotless studio craft—styled to feel like a permanent signature on your skin.
             </p>
           </div>
+        </div>
+      </section>
+
+      <section className="px-4 md:px-8 pb-20">
+        <div className="container mx-auto grid grid-cols-1 md:grid-cols-2 gap-6">
+          {STUDIO_BOOTH_PHOTOS.map((photo) => (
+            <figure
+              key={photo.id}
+              className="group relative aspect-[4/3] overflow-hidden border-2 border-[#0A0A0A] bg-[#0A0A0A]"
+            >
+              <ProtectedImage
+                src={photo.image}
+                alt={`${photo.title} — ${photo.subtitle}`}
+                containerClassName="relative w-full h-full"
+                className="w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-[1.03]"
+              />
+              <figcaption className="absolute inset-x-0 bottom-0 z-[3] p-5 bg-gradient-to-t from-[#0A0A0A]/85 via-[#0A0A0A]/30 to-transparent pointer-events-none">
+                <span className="font-serif text-xl sm:text-2xl uppercase font-bold text-white block">
+                  {photo.title}
+                </span>
+                <span className="font-mono text-xs text-white/75 block mt-1">
+                  {photo.subtitle}
+                </span>
+              </figcaption>
+            </figure>
+          ))}
         </div>
       </section>
 

@@ -13,6 +13,8 @@ export interface ProjectItem {
   category: string;
   year: string;
   image: string;
+  objectPosition?: string;
+  galleryImages?: string[];
   artist: string;
   placement: string;
   duration: string;
@@ -100,17 +102,18 @@ export const PROJECTS: ProjectItem[] = [
     category: 'Blackwork',
     year: '2026',
     image: '/assets/aistudio/image_84cc6e61.png',
+    galleryImages: ['/assets/aistudio/image_b486b58e.png'],
     artist: 'Jenna',
-    placement: 'Shoulder & Forearm',
+    placement: 'Shoulder & Elbow',
     duration: '6 hrs · 1 session',
     summary:
-      'A bold swooping blackwork eagle draped over the deltoid, balanced with a sharp crown-of-thorns wrap around the forearm for effortless movement.',
+      'A bold swooping blackwork eagle draped over the shoulder, paired with a razor-sharp crown of thorns framing the elbow.',
     concept:
-      'Pair timeless blackwork wings with crisp negative space and razor-sharp thorn geometry so the sleeve reads strong in motion and stillness alike.',
+      'Balance sweeping feathered wings across the deltoid with crisp negative space and bold thorn geometry that moves naturally with the arm.',
     technique:
-      'Saturated black feather packing blended into soft pepper-shaded gradients, finished with clean single-pass linework across the forearm.',
+      'Saturated black feather packing blended into soft pepper-shaded gradients, anchored by clean single-pass linework around the elbow.',
     details: [
-      'Custom shoulder-to-forearm silhouette mapping',
+      'Custom shoulder-to-elbow silhouette mapping',
       '100% vegan carbon-black ink & single-use cartridges',
       'One-of-one original drawing retired after your session',
       'Complimentary touch-up included within 60 days',
@@ -120,10 +123,72 @@ export const PROJECTS: ProjectItem[] = [
   {
     id: '2',
     number: '02',
+    title: 'Filigree Back Script',
+    category: 'Ornamental',
+    year: '2026',
+    image: '/assets/aistudio/image_9cb9a9f0.png',
+    objectPosition: 'object-[center_76%]',
+    galleryImages: [
+      '/assets/aistudio/image_30cf3545.png',
+      '/assets/aistudio/image_a916aed0.png',
+      '/assets/aistudio/image_414ac169.png',
+    ],
+    artist: 'Jenna',
+    placement: 'Upper Back & Shoulders',
+    duration: '7.5 hrs · 1 full day',
+    summary:
+      'Monumental custom gothic calligraphy and filigree flourishes spanning shoulder to shoulder—built to command attention in stillness and full stride.',
+    concept:
+      'Hand-letter a bold surname centerpiece with sweeping ornamental curls that trace the natural ridge of the shoulders and pair cleanly with neck wings.',
+    technique:
+      'Solid saturated black lettering contrasted with soft smoky drop-shadows and fine-line filigree highlights that heal crisp at every distance.',
+    details: [
+      'Hand-drawn custom gothic lettering & filigree flow',
+      'Standing & athletic-motion symmetry alignment',
+      'High-contrast black packing & velvety greywash fades',
+      'Complimentary botanical aftercare kit included',
+    ],
+    aftercareNote: 'Daily SPF 50+ sun protection recommended once fully healed.',
+  },
+  {
+    id: '3',
+    number: '03',
+    title: 'Botanical & Honeybee',
+    category: 'Micro-Realism',
+    year: '2026',
+    image: '/assets/aistudio/image_dee79c42.png',
+    galleryImages: [
+      '/assets/aistudio/image_5e470ebf.png',
+      '/assets/aistudio/image_dd6e8e27.png',
+    ],
+    artist: 'Jenna',
+    placement: 'Upper Arm & Shoulder',
+    duration: '5 hrs · 1 session',
+    summary:
+      'Three velvety black-and-grey tropical blooms climbing the outer arm, topped with a finely detailed miniature honeybee at the collarbone curve.',
+    concept:
+      'Capture the luminous translucency of real flower petals with smooth soft-edge shading while keeping the tiny bee razor-sharp and lifelike.',
+    technique:
+      'Layered multi-tone greywash blends paired with crisp fine-line stamen and wing textures for soft, dimensional healing.',
+    details: [
+      'Custom organic floral flow fitted to the outer arm',
+      'Multi-tone vegan greywash shading system',
+      'Micro-detailed single-needle honeybee accent',
+      'Complimentary touch-up included within 60 days',
+    ],
+    aftercareNote: 'Apply a thin veil of unscented botanical balm starting on day four.',
+  },
+  {
+    id: '4',
+    number: '04',
     title: 'Sun Goddess Backpiece',
     category: 'Fine Line',
     year: '2026',
     image: '/assets/aistudio/image_e3f9402e.png',
+    galleryImages: [
+      '/assets/aistudio/image_e2a83b1a.png',
+      '/assets/aistudio/image_a67688e7.png',
+    ],
     artist: 'Jenna',
     placement: 'Full Back',
     duration: '7 hrs · Session 1 Linework',
@@ -142,17 +207,68 @@ export const PROJECTS: ProjectItem[] = [
     aftercareNote: 'Cleanse gently twice daily with unscented soap and apply a thin layer of botanical balm.',
   },
   {
-    id: '3',
-    number: '03',
+    id: '5',
+    number: '05',
+    title: 'San Diego Backpiece',
+    category: 'Blackwork',
+    year: '2026',
+    image: '/assets/aistudio/image_c9eca289.png',
+    objectPosition: 'object-[center_58%]',
+    artist: 'Jenna',
+    placement: 'Full Back',
+    duration: '8 hrs · Multi-Session',
+    summary:
+      'A heavyweight custom full-back blackwork tribute layering iconic West Coast iconography, fine portrait eyes, tumbling dice, and a lower-back sunflower.',
+    concept:
+      'Weave personal heritage and graphic street lettering into one unified architectural silhouette spanning the entire back.',
+    technique:
+      'Bold outline framing anchored by intricate fine-line interior vignettes, pepper shading, and custom graphic emblems.',
+    details: [
+      'Full-torso custom collage layout & multi-session plan',
+      'Bold blackwork framing with delicate interior detailing',
+      '100% vegan carbon-black ink',
+      'Private full-day sessions inside Quiet Giant San Diego',
+    ],
+    aftercareNote: 'Keep hydrated in thin layers and shield from direct sun while healing.',
+  },
+  {
+    id: '6',
+    number: '06',
+    title: 'Barbed-Wire Hearts',
+    category: 'Fine Line',
+    year: '2026',
+    image: '/assets/aistudio/image_c8c14063.png',
+    objectPosition: 'object-[center_88%]',
+    artist: 'Jenna',
+    placement: 'Matching Lower Back',
+    duration: '2 hrs · Dual Session',
+    summary:
+      'Twin sets of delicate barbed-wire hearts inked side by side for best friends—equal parts sweet, edgy, and effortlessly timeless.',
+    concept:
+      'Keep each heart light, organic, and hand-drawn with crisp miniature barbs that sit symmetrically across the lower back.',
+    technique:
+      'Steady single-needle and 3RL linework with whisper-light shadow knots along each twist of wire.',
+    details: [
+      'Custom paired symmetry tailored to each placement',
+      'Crisp single-needle barbed-wire detailing',
+      'Relaxed private dual-appointment session',
+      'Complimentary botanical aftercare guide',
+    ],
+    aftercareNote: 'Avoid tight waistbands and friction for the first 7 days.',
+  },
+  {
+    id: '7',
+    number: '07',
     title: 'Linework In Motion',
     category: 'Fine Line',
     year: '2026',
     image: '/assets/aistudio/image_e2a83b1a.png',
+    galleryImages: ['/assets/aistudio/image_a67688e7.png'],
     artist: 'Jenna',
     placement: 'Upper & Mid Back',
     duration: '5.5 hrs · Live Session',
     summary:
-      'An inside-the-studio look at Jenna building crisp, steady full-back contours—tracing sunburst hair rays and swirling sacred clouds live on skin.',
+      'An inside-the-studio look at Jenna pulling crisp, steady full-back contours—tracing sunburst hair rays and swirling sacred clouds live on skin.',
     concept:
       'Keep every line calm, rhythmic, and intentional so large-scale fine-line compositions heal clean and stay legible across decades.',
     technique:
@@ -166,78 +282,49 @@ export const PROJECTS: ProjectItem[] = [
     aftercareNote: 'Avoid tight straps, direct sun, and heavy workouts for the first 10 days.',
   },
   {
-    id: '4',
-    number: '04',
-    title: 'Full-Back Reveal',
+    id: '8',
+    number: '08',
+    title: 'Script Filigree Study',
     category: 'Ornamental',
     year: '2026',
-    image: '/assets/aistudio/image_a67688e7.png',
+    image: '/assets/aistudio/image_30cf3545.png',
+    galleryImages: [
+      '/assets/aistudio/image_9cb9a9f0.png',
+      '/assets/aistudio/image_a916aed0.png',
+    ],
     artist: 'Jenna',
-    placement: 'Full Back',
-    duration: '7 hrs · Completed Outline',
+    placement: 'Shoulder & Upper Back',
+    duration: '7.5 hrs · 1 full day',
     summary:
-      'The finished full-back goddess and lightning ornamental layout captured in afternoon San Diego light—bold presence, effortless posture alignment.',
+      'A razor-sharp black-and-white macro study highlighting the layered filigree scrollwork, deep black fills, and clean negative highlights across the shoulder.',
     concept:
-      'Anchor the crown at the nape and sweep the twin daggers and bolts down the lower back so the entire piece moves like custom tailored art.',
+      'Treat custom lettering like sculpted ironwork—every flourish carved with crisp skin breaks so the depth pops up close and across the room.',
     technique:
-      'Layered ornamental line weights balancing fine facial detail at the upper back with bold rhythmic motifs down the spine.',
+      'Dense velvet black fills edged with smooth greywash transitions and razor-tight filigree linework.',
     details: [
-      'Custom full-torso visual balance & posture fitting',
-      'One-of-one signed composition by Jenna',
-      'Complimentary botanical aftercare kit included',
-      'Multi-session shading roadmap ready when healed',
+      'Bespoke calligraphy & ornamental filigree framing',
+      'High-contrast blackwork engineered for longevity',
+      'Exclusive one-of-one composition by Jenna',
+      'Private full-day appointment in San Diego',
     ],
-    aftercareNote: 'Daily SPF 50+ sun protection recommended once fully healed.',
-  },
-  {
-    id: '5',
-    number: '05',
-    title: 'Chiaroscuro Bust',
-    category: 'Micro-Realism',
-    year: '2026',
-    image: '/src/assets/images/tattoo_microrealism_sculpture_1796336787914.jpg',
-    artist: 'Camille Laurent',
-    placement: 'Upper Shoulder Blade',
-    duration: '7 hrs · 1 private day',
-    summary:
-      'A micro-realism interpretation of a classical marble sculpture rendered in velvety shadow washes and natural skin highlights.',
-    concept:
-      'Translate the stillness and minerality of antique stonework onto the shoulder while preserving negative skin space and delicate drapery.',
-    technique:
-      'Layered 5-tone greywash blends applied with micro-curved magnums for photographic depth without heavy outline borders.',
-    details: [
-      'Custom studio lighting study & placement fitting',
-      '5-tone archival greywash shading system',
-      'Full-day private suite appointment in San Diego',
-      'Personalized healing check-ins at Day 15 and Day 45',
-    ],
-    aftercareNote: 'Apply a thin veil of unscented botanical balm starting on day four.',
-  },
-  {
-    id: '6',
-    number: '06',
-    title: 'Solar Filigree',
-    category: 'Ornamental',
-    year: '2025',
-    image: '/src/assets/images/tattoo_ornamental_flow_1796336789266.jpg',
-    artist: 'Ines Moreau',
-    placement: 'Nape & Upper Back',
-    duration: '6 hrs · 1 session',
-    summary:
-      'Haute-couture symmetrical ornamentation inspired by wrought-iron filigree, flowing seamlessly along the collarbone and upper spine.',
-    concept:
-      'Frame posture and movement with architectural ink lace that feels weightless, centered, and tailored like fine jewelry.',
-    technique:
-      'Symmetrical linework accented with airy micro-dotwork gradients fading gracefully across the shoulders.',
-    details: [
-      'Direct silhouette measurements & posture stencil trial',
-      'Micro-dotwork gradients & razor-fine linework',
-      'Exclusive one-of-one design never repeated',
-      'Complimentary botanical aftercare kit included',
-    ],
-    aftercareNote: 'Avoid tight straps, direct sun, and heavy steam for the first 10 days.',
+    aftercareNote: 'Cleanse gently morning and night with fragrance-free soap for 14 days.',
   },
 ];
+
+export const STUDIO_BOOTH_PHOTOS = [
+  {
+    id: 'jenna-in-booth',
+    title: 'In the Private Booth',
+    subtitle: 'Jenna prepping custom work beneath her San Diego flash walls',
+    image: '/assets/aistudio/image_f8eb0cda.png',
+  },
+  {
+    id: 'san-diego-station',
+    title: 'The Station · San Diego',
+    subtitle: 'Original flash prints, custom art, and spotless setup inside Quiet Giant',
+    image: '/assets/aistudio/image_d69a7004.png',
+  },
+] as const;
 
 export const EDITORIAL_LOOKBOOK: EditorialLookbookItem[] = [
   {
