@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { ArrowLeft, ArrowRight, ArrowUpRight } from 'lucide-react';
+import { ProtectedImage } from '../components/ProtectedImage';
 import { PROJECTS, ProjectItem } from '../data/siteData';
 
 interface WorkPageProps {
@@ -84,18 +85,18 @@ export const WorkPage: React.FC<WorkPageProps> = ({ onNavigate }) => {
                       </span>
                     </div>
                   ) : (
-                    <img
+                    <ProtectedImage
                       src={project.image}
                       alt={project.title}
-                      referrerPolicy="no-referrer"
                       onError={() =>
                         setFailedImages((prev) => ({ ...prev, [project.id]: true }))
                       }
-                      className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                      containerClassName="relative w-full h-full"
+                      className="w-full h-full object-cover object-[center_20%] transition-transform duration-500 group-hover:scale-105"
                     />
                   )}
 
-                  <div className="absolute inset-0 bg-[#0A0A0A]/0 group-hover:bg-[#0A0A0A]/75 transition-colors duration-300 flex items-end">
+                  <div className="absolute inset-0 z-[3] bg-[#0A0A0A]/0 group-hover:bg-[#0A0A0A]/75 transition-colors duration-300 flex items-end pointer-events-none">
                     <div className="p-6 translate-y-full group-hover:translate-y-0 transition-transform duration-300">
                       <span className="font-mono text-xs text-[var(--theme-accent)] uppercase">
                         {project.category} · {project.placement} · {project.year}
@@ -179,11 +180,11 @@ export const WorkDetailPage: React.FC<WorkDetailPageProps> = ({ projectId, onNav
       <section className="px-4 md:px-8 pb-16">
         <div className="container mx-auto">
           <div className="border-2 border-[#0A0A0A] overflow-hidden bg-[#0A0A0A] aspect-[16/9]">
-            <img
+            <ProtectedImage
               src={project.image}
               alt={project.title}
-              referrerPolicy="no-referrer"
-              className="w-full h-full object-cover"
+              containerClassName="relative w-full h-full"
+              className="w-full h-full object-cover object-[center_22%]"
             />
           </div>
 
@@ -224,7 +225,7 @@ export const WorkDetailPage: React.FC<WorkDetailPageProps> = ({ projectId, onNav
               </p>
             </div>
             <div className="border-t-2 border-[#0A0A0A] pt-6">
-              <h3 className="font-mono text-xs uppercase font-bold mb-2">Aftercare Protocol</h3>
+              <h3 className="font-mono text-xs uppercase font-bold mb-2">Healing Guide</h3>
               <p className="font-mono text-sm text-[var(--theme-ink)]/80 leading-relaxed">
                 {project.aftercareNote}
               </p>
@@ -234,7 +235,7 @@ export const WorkDetailPage: React.FC<WorkDetailPageProps> = ({ projectId, onNav
           <div className="lg:col-span-5">
             <div className="bg-[#0A0A0A] text-[var(--theme-on-dark)] p-8 border-2 border-[#0A0A0A]">
               <h2 className="font-serif text-2xl uppercase text-[var(--theme-accent)] mb-6">
-                Studio Standards
+                What&apos;s Included
               </h2>
               <ul className="space-y-3">
                 {project.details.map((item) => (

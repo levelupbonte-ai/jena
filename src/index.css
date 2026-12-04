@@ -117,10 +117,73 @@
   will-change: transform;
 }
 
+.sticker-marquee-mask {
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    rgba(0, 0, 0, 0.35) 7%,
+    black 18%,
+    black 82%,
+    rgba(0, 0, 0, 0.35) 93%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    rgba(0, 0, 0, 0.35) 7%,
+    black 18%,
+    black 82%,
+    rgba(0, 0, 0, 0.35) 93%,
+    transparent 100%
+  );
+}
+
+.animate-sticker-scroll {
+  animation: marquee-left 26s linear infinite;
+  will-change: transform;
+}
+
+.sticker-reel:hover .animate-sticker-scroll {
+  animation-play-state: paused;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .animate-spin-slow,
   .animate-marquee-left,
-  .animate-marquee-right {
+  .animate-marquee-right,
+  .animate-sticker-scroll {
     animation: none;
   }
 }
+
+/* Site-wide anti-copy & anti-save media protection */
+img,
+video,
+[data-protected-media="true"] {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-user-drag: none;
+  -webkit-touch-callout: none;
+}
+
+img,
+video {
+  pointer-events: none;
+}
+
+html.media-shield-flash img,
+html.media-shield-flash video,
+html.media-shield-flash [data-protected-media="true"] {
+  filter: blur(28px) !important;
+  opacity: 0.08 !important;
+}
+
+@media print {
+  img,
+  video,
+  [data-protected-media="true"] {
+    display: none !important;
+    visibility: hidden !important;
+  }
+}
+

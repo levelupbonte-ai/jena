@@ -1,9 +1,28 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { AGENCY_SERVICES, HOME_SERVICES, PROJECTS, TEAM_MEMBERS } from '../data/siteData.ts';
-import { hasValidationErrors, validateContactForm } from './contactValidation.ts';
+import {
+  AGENCY_SERVICES,
+  EDITORIAL_LOOKBOOK,
+  HOME_SERVICES,
+  PROJECTS,
+  TEAM_MEMBERS,
+} from '../data/siteData.ts';
+import {
+  formatCardNumber,
+  formatExpiry,
+  hasValidationErrors,
+  validateCheckoutPayment,
+  validateContactForm,
+} from './contactValidation.ts';
+import { isEditableElement, shouldBlockMediaShortcut } from './mediaProtection.ts';
 import { isNavActive, parsePathname, shouldExpandNavPill } from './navigation.ts';
-import { DEFAULT_THEME, getThemeLogoSrc, parseStoredTheme, toggleTheme } from './theme.ts';
+import {
+  DEFAULT_THEME,
+  getThemeHeroImageSrc,
+  getThemeLogoSrc,
+  parseStoredTheme,
+  toggleTheme,
+} from './theme.ts';
 
 test('shouldExpandNavPill triggers cleanly past the top hero scroll threshold', () => {
   assert.equal(shouldExpandNavPill(0), false);
@@ -63,6 +82,8 @@ test('theme helpers parse stored noir/orange themes safely, toggle symmetrically
   assert.equal(toggleTheme('orange'), 'noir');
   assert.equal(getThemeLogoSrc('noir'), '/assets/aistudio/image_5e1a1334.png');
   assert.equal(getThemeLogoSrc('orange'), '/assets/aistudio/image_a26f38bd.png');
+  assert.equal(getThemeHeroImageSrc('noir'), '/assets/aistudio/image_649612c6.png');
+  assert.equal(getThemeHeroImageSrc('orange'), '/assets/aistudio/image_2be59798.png');
 });
 
 test('validateContactForm rejects empty or invalid tattoo booking fields with English messages', () => {
@@ -108,8 +129,64 @@ test('validateContactForm accepts valid tattoo booking submissions', () => {
   assert.deepEqual(errors, {});
 });
 
-test('tattoo studio catalog integrity: 6 projects with tattoo assets, 5 styles, 4 resident artists', () => {
+test('checkout payment formatters and validators handle card formatting, errors, and express methods', () => {
+  assert.equal(formatCardNumber('4242424242424242'), '4242 4242 4242 4242');
+  assert.equal(formatCardNumber('4242-abcd-1111'), '4242 1111');
+  assert.equal(formatExpiry('0828'), '08 / 28');
+  assert.equal(formatExpiry('12'), '12');
+
+  const invalidCard = validateCheckoutPayment({
+    method: 'card',
+    cardholder: '',
+    cardNumber: '4242',
+    expiry: '15 / 20',
+    cvc: '1',
+    zip: '9',
+  });
+  assert.equal(hasValidationErrors(invalidCard), true);
+  assert.ok(invalidCard.cardholder);
+  assert.ok(invalidCard.cardNumber);
+  assert.ok(invalidCard.expiry);
+  assert.ok(invalidCard.cvc);
+  assert.ok(invalidCard.zip);
+
+  const validCard = validateCheckoutPayment({
+    method: 'card',
+    cardholder: 'Maya Lin',
+    cardNumber: '4242 4242 4242 4242',
+    expiry: '08 / 28',
+    cvc: '424',
+    zip: '92104',
+  });
+  assert.equal(hasValidationErrors(validCard), false);
+
+  const expressApplePay = validateCheckoutPayment({
+    method: 'apple-pay',
+    cardholder: '',
+    cardNumber: '',
+    expiry: '',
+    cvc: '',
+    zip: '',
+  });
+  assert.equal(hasValidationErrors(expressApplePay), false);
+});
+
+test('mediaProtection blocks save/inspect/print shortcuts while preserving editable fields', () => {
+  assert.equal(shouldBlockMediaShortcut({ key: 's', ctrlKey: true, metaKey: false, shiftKey: false }), true);
+  assert.equal(shouldBlockMediaShortcut({ key: 'u', ctrlKey: false, metaKey: true, shiftKey: false }), true);
+  assert.equal(shouldBlockMediaShortcut({ key: 'F12', ctrlKey: false, metaKey: false, shiftKey: false }), true);
+  assert.equal(shouldBlockMediaShortcut({ key: 'PrintScreen', ctrlKey: false, metaKey: false, shiftKey: false }), true);
+  assert.equal(shouldBlockMediaShortcut({ key: 'I', ctrlKey: true, metaKey: false, shiftKey: true }), true);
+  assert.equal(shouldBlockMediaShortcut({ key: 'a', ctrlKey: false, metaKey: false, shiftKey: false }), false);
+
+  assert.equal(isEditableElement({ tagName: 'INPUT' } as unknown as EventTarget), true);
+  assert.equal(isEditableElement({ tagName: 'TEXTAREA' } as unknown as EventTarget), true);
+  assert.equal(isEditableElement({ tagName: 'IMG' } as unknown as EventTarget), false);
+});
+
+test('tattoo studio catalog integrity: 6 projects, 5 lookbook editorials, 5 styles, 4 resident artists', () => {
   assert.equal(PROJECTS.length, 6);
+  assert.equal(EDITORIAL_LOOKBOOK.length, 5);
   assert.equal(HOME_SERVICES.length, 4);
   assert.equal(AGENCY_SERVICES.length, 5);
   assert.equal(TEAM_MEMBERS.length, 4);
@@ -119,11 +196,16 @@ test('tattoo studio catalog integrity: 6 projects with tattoo assets, 5 styles, 
     assert.ok(!ids.has(project.id), `Duplicate project id ${project.id}`);
     ids.add(project.id);
     assert.ok(
-      project.image.startsWith('/src/assets/images/tattoo_'),
-      `Expected local tattoo asset for project ${project.id}, got ${project.image}`
+      project.image.startsWith('/assets/aistudio/') || project.image.startsWith('/src/assets/images/tattoo_'),
+      `Expected local studio asset for project ${project.id}, got ${project.image}`
     );
     assert.ok(project.details.length >= 3, `Expected at least 3 details for project ${project.id}`);
     assert.ok(project.artist.length > 0);
     assert.ok(project.placement.length > 0);
+  }
+
+  for (const frame of EDITORIAL_LOOKBOOK) {
+    assert.ok(frame.image.startsWith('/assets/aistudio/'));
+    assert.ok(frame.title.length > 0);
   }
 });

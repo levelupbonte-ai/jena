@@ -30,7 +30,7 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({ highlightService, on
             <span>Styles</span>
           </h1>
           <p className="font-mono text-[var(--theme-ink)]/80 mt-8 max-w-xl text-sm md:text-base leading-relaxed">
-            Every tattoo is conceived as an original work, drawn exclusively for your anatomy and inked in the quiet calm of our private San Diego studio.
+            Every piece is drawn from scratch to fit your silhouette and inked one-on-one inside our private San Diego studio.
           </p>
         </div>
       </section>
@@ -160,7 +160,7 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({ highlightService, on
               Ready for your piece?
             </h2>
             <p className="font-mono text-[var(--theme-on-dark)]/75 mt-4 max-w-xl text-sm md:text-base">
-              Share your idea, preferred placement, and visual references. We will arrange a private consultation at the studio.
+              Share your placement, vibe, and references. Pick your session tier and lock in your date directly online.
             </p>
             <a
               href="/book"
@@ -170,7 +170,7 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({ highlightService, on
               }}
               className="inline-block mt-8 px-8 py-4 bg-[var(--theme-accent)] text-[#0A0A0A] font-mono font-bold uppercase hover:bg-[var(--theme-on-dark)] transition-colors border-2 border-[var(--theme-accent)] whitespace-nowrap"
             >
-              Book a Consultation
+              Lock In Your Session
             </a>
           </div>
         </div>

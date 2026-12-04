@@ -7,6 +7,7 @@ import { HomePage } from './pages/HomePage';
 import { ServicesPage } from './pages/ServicesPage';
 import { WorkDetailPage, WorkPage } from './pages/WorkPage';
 import { AppRoute, parsePathname } from './utils/navigation';
+import { installMediaProtection } from './utils/mediaProtection';
 import { parseStoredTheme, SiteTheme, THEME_STORAGE_KEY } from './utils/theme';
 
 function getCurrentRoute(): AppRoute {
@@ -50,12 +51,16 @@ export default function App() {
     return () => window.removeEventListener('popstate', handlePopState);
   }, []);
 
+  useEffect(() => {
+    return installMediaProtection();
+  }, []);
+
   return (
     <div className="min-h-screen bg-[var(--theme-canvas)] text-[var(--theme-ink)] selection:bg-[#0A0A0A] selection:text-[var(--theme-accent)] flex flex-col transition-colors duration-200">
       <Navbar route={route} theme={theme} onThemeChange={setTheme} onNavigate={navigate} />
 
       <div className="flex-1">
-        {route.page === 'home' && <HomePage onNavigate={navigate} />}
+        {route.page === 'home' && <HomePage theme={theme} onNavigate={navigate} />}
         {route.page === 'work' && <WorkPage onNavigate={navigate} />}
         {route.page === 'work-detail' && (
           <WorkDetailPage projectId={route.id} onNavigate={navigate} />
@@ -64,7 +69,9 @@ export default function App() {
           <ServicesPage highlightService={route.highlight} onNavigate={navigate} />
         )}
         {route.page === 'about' && <AboutPage />}
-        {route.page === 'contact' && <ContactPage initialTopic={route.topic} />}
+        {route.page === 'contact' && (
+          <ContactPage theme={theme} initialTopic={route.topic} onNavigate={navigate} />
+        )}
       </div>
 
       <Footer theme={theme} onNavigate={navigate} />

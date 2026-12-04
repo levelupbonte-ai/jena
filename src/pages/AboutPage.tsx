@@ -1,5 +1,6 @@
 import React from 'react';
-import { ABOUT_STATS, AGENCY_VALUES, TEAM_MEMBERS } from '../data/siteData';
+import { ABOUT_STATS, AGENCY_VALUES, EDITORIAL_LOOKBOOK, TEAM_MEMBERS } from '../data/siteData';
+import { ProtectedImage } from '../components/ProtectedImage';
 import { TeamPortrait } from '../components/TeamPortrait';
 
 export const AboutPage: React.FC = () => {
@@ -19,15 +20,15 @@ export const AboutPage: React.FC = () => {
         <div className="container mx-auto grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-16">
           <div>
             <p className="font-serif text-2xl md:text-4xl leading-tight text-[var(--theme-ink)]">
-              We are a resident collective dedicated to pure linework, anatomical harmony, and gallery-grade craftsmanship.
+              We are an independent artist collective built around sharp linework, natural body flow, and custom one-of-one ink.
             </p>
           </div>
           <div className="space-y-6">
             <p className="font-mono text-[var(--theme-ink)]/80 text-sm md:text-base leading-relaxed">
-              Founded inside the private Quiet Giant studio in San Diego, tattoosbyjenna reimagines the tattoo experience away from the noise of traditional walk-in shops. Every appointment is strictly private inside a sunlit sanctuary.
+              Born inside Quiet Giant in San Diego, tattoosbyjenna trades loud walk-in chaos for a sunlit, appointment-only creative space where every session moves at your pace.
             </p>
             <p className="font-mono text-[var(--theme-ink)]/80 text-sm md:text-base leading-relaxed">
-              Our practice unites architectural drawing, EU REACH-certified vegan pigments, and hospital-grade sterilization protocols. Every piece is crafted to live as a timeless signature on your skin.
+              Every piece blends bespoke drawing, pure vegan black ink, and spotless studio craft—styled to feel like a permanent signature on your skin.
             </p>
           </div>
         </div>
@@ -60,7 +61,16 @@ export const AboutPage: React.FC = () => {
             {TEAM_MEMBERS.map((member) => (
               <div key={member.id} className="group">
                 <div className="aspect-square overflow-hidden border-2 border-[#0A0A0A] bg-[#0A0A0A]">
-                  <TeamPortrait member={member} />
+                  {member.photo ? (
+                    <ProtectedImage
+                      src={member.photo}
+                      alt={`${member.name} — ${member.role}`}
+                      containerClassName="relative w-full h-full"
+                      className="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
+                    />
+                  ) : (
+                    <TeamPortrait member={member} />
+                  )}
                 </div>
                 <div className="mt-4">
                   <h3 className="font-serif text-xl uppercase font-bold text-[var(--theme-ink)]">
@@ -71,6 +81,29 @@ export const AboutPage: React.FC = () => {
                   </p>
                 </div>
               </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="px-4 md:px-8 pb-24">
+        <div className="container mx-auto">
+          <h2 className="font-serif text-4xl md:text-6xl uppercase tracking-tight mb-12 text-[var(--theme-ink)]">
+            Studio Lookbook
+          </h2>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+            {EDITORIAL_LOOKBOOK.map((item) => (
+              <figure
+                key={item.id}
+                className="group relative aspect-[4/5] overflow-hidden border-2 border-[#0A0A0A] bg-[#0A0A0A]"
+              >
+                <ProtectedImage
+                  src={item.image}
+                  alt={`${item.title} — ${item.subtitle}`}
+                  containerClassName="relative w-full h-full"
+                  className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                />
+              </figure>
             ))}
           </div>
         </div>

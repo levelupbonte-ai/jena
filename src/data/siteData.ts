@@ -44,6 +44,16 @@ export interface TeamMember {
   monogram: string;
   discipline: string;
   variant: 'arch' | 'grid' | 'orbit' | 'prism';
+  photo?: string;
+}
+
+export interface EditorialLookbookItem {
+  id: string;
+  number: string;
+  title: string;
+  subtitle: string;
+  location: string;
+  image: string;
 }
 
 export interface ValueItem {
@@ -86,30 +96,102 @@ export const PROJECTS: ProjectItem[] = [
   {
     id: '1',
     number: '01',
-    title: 'Botanical Eclipse',
-    category: 'Fine Line',
+    title: 'Eagle & Thorns',
+    category: 'Blackwork',
     year: '2026',
-    image: '/src/assets/images/tattoo_fineline_botanical_1796336787238.jpg',
+    image: '/assets/aistudio/image_84cc6e61.png',
     artist: 'Jenna',
-    placement: 'Outer Forearm',
-    duration: '4.5 hrs · 1 session',
+    placement: 'Shoulder & Forearm',
+    duration: '6 hrs · 1 session',
     summary:
-      'An airy botanical composition anchored by a micro-stippled lunar eclipse, custom-drawn to trace the natural contour of the forearm.',
+      'A bold swooping blackwork eagle draped over the deltoid, balanced with a sharp crown-of-thorns wrap around the forearm for effortless movement.',
     concept:
-      'Capture the quiet delicacy of vintage botanical plates without overcrowding the skin, balancing deep black eclipse weight with weightless fern fronds.',
+      'Pair timeless blackwork wings with crisp negative space and razor-sharp thorn geometry so the sleeve reads strong in motion and stillness alike.',
     technique:
-      'Executed exclusively with precision 1RL and 3RL single needles using graduated carbon greywash dilutions for crisp, luminous aging.',
+      'Saturated black feather packing blended into soft pepper-shaded gradients, finished with clean single-pass linework across the forearm.',
     details: [
-      'Sterile single-use 1RL & 3RL precision needles',
-      'Vegan carbon-black inks certified to EU REACH standards',
+      'Custom shoulder-to-forearm silhouette mapping',
+      '100% vegan carbon-black ink & single-use cartridges',
       'One-of-one original drawing retired after your session',
       'Complimentary touch-up included within 60 days',
     ],
-    aftercareNote: 'Breathable dermal second-skin wrap for 72 hours, followed by gentle fragrance-free moisturizing.',
+    aftercareNote: 'Breathable second-skin wrap for 72 hours, followed by gentle fragrance-free moisturizing.',
   },
   {
     id: '2',
     number: '02',
+    title: 'Sun Goddess Backpiece',
+    category: 'Fine Line',
+    year: '2026',
+    image: '/assets/aistudio/image_e3f9402e.png',
+    artist: 'Jenna',
+    placement: 'Full Back',
+    duration: '7 hrs · Session 1 Linework',
+    summary:
+      'An expansive full-back original featuring a serene crowned goddess framed by radiant petals, drifting clouds, and twin lightning bolts.',
+    concept:
+      'Design a full-back centerpiece that flows naturally from shoulder blade to waist without ever feeling heavy, blending mythic energy with airy linework.',
+    technique:
+      'Precision liner work laid in one focused San Diego session to lock in symmetrical flow and balanced open skin before future shading.',
+    details: [
+      'Full-back custom stencil tailored standing & in motion',
+      'Fresh single-use fine-line & bold liner cartridges',
+      'Exclusive one-of-one artwork never repeated',
+      'Private full-day suite session with Jenna',
+    ],
+    aftercareNote: 'Cleanse gently twice daily with unscented soap and apply a thin layer of botanical balm.',
+  },
+  {
+    id: '3',
+    number: '03',
+    title: 'Linework In Motion',
+    category: 'Fine Line',
+    year: '2026',
+    image: '/assets/aistudio/image_e2a83b1a.png',
+    artist: 'Jenna',
+    placement: 'Upper & Mid Back',
+    duration: '5.5 hrs · Live Session',
+    summary:
+      'An inside-the-studio look at Jenna building crisp, steady full-back contours—tracing sunburst hair rays and swirling sacred clouds live on skin.',
+    concept:
+      'Keep every line calm, rhythmic, and intentional so large-scale fine-line compositions heal clean and stay legible across decades.',
+    technique:
+      'Rotary precision lining with smooth continuous pulls to maintain uniform needle depth across the curve of the shoulder blades.',
+    details: [
+      'Unrushed private-suite pacing in San Diego',
+      '100% vegan black pigment calibrated for crisp healing',
+      'Live symmetry checks throughout the session',
+      'Personalized healing check-in at 30 days',
+    ],
+    aftercareNote: 'Avoid tight straps, direct sun, and heavy workouts for the first 10 days.',
+  },
+  {
+    id: '4',
+    number: '04',
+    title: 'Full-Back Reveal',
+    category: 'Ornamental',
+    year: '2026',
+    image: '/assets/aistudio/image_a67688e7.png',
+    artist: 'Jenna',
+    placement: 'Full Back',
+    duration: '7 hrs · Completed Outline',
+    summary:
+      'The finished full-back goddess and lightning ornamental layout captured in afternoon San Diego light—bold presence, effortless posture alignment.',
+    concept:
+      'Anchor the crown at the nape and sweep the twin daggers and bolts down the lower back so the entire piece moves like custom tailored art.',
+    technique:
+      'Layered ornamental line weights balancing fine facial detail at the upper back with bold rhythmic motifs down the spine.',
+    details: [
+      'Custom full-torso visual balance & posture fitting',
+      'One-of-one signed composition by Jenna',
+      'Complimentary botanical aftercare kit included',
+      'Multi-session shading roadmap ready when healed',
+    ],
+    aftercareNote: 'Daily SPF 50+ sun protection recommended once fully healed.',
+  },
+  {
+    id: '5',
+    number: '05',
     title: 'Chiaroscuro Bust',
     category: 'Micro-Realism',
     year: '2026',
@@ -124,7 +206,7 @@ export const PROJECTS: ProjectItem[] = [
     technique:
       'Layered 5-tone greywash blends applied with micro-curved magnums for photographic depth without heavy outline borders.',
     details: [
-      'Custom studio lighting study & anatomical stencil fitting',
+      'Custom studio lighting study & placement fitting',
       '5-tone archival greywash shading system',
       'Full-day private suite appointment in San Diego',
       'Personalized healing check-ins at Day 15 and Day 45',
@@ -132,32 +214,8 @@ export const PROJECTS: ProjectItem[] = [
     aftercareNote: 'Apply a thin veil of unscented botanical balm starting on day four.',
   },
   {
-    id: '3',
-    number: '03',
-    title: 'Medici Engraving',
-    category: 'Blackwork',
-    year: '2025',
-    image: '/src/assets/images/tattoo_blackwork_engraving_1796336788779.jpg',
-    artist: 'Mateo Silva',
-    placement: 'Full Sleeve',
-    duration: '14 hrs · 2 sessions',
-    summary:
-      'An architectural sleeve inspired by Renaissance woodcut engravings, weaving classical arches, acanthus leaves, and bold blackwork contrast.',
-    concept:
-      'Build graphic armor that moves naturally with the musculature of the arm while remaining unmistakably legible from across the room.',
-    technique:
-      'Calibrated cross-hatching and saturated black fills layered across two full-day sessions spaced four weeks apart.',
-    details: [
-      '360° anatomical mapping custom-tailored to the arm',
-      'Etched cross-hatching & deep velvet black packing',
-      'Two private full-day sessions at Quiet Giant',
-      'Post-session soothing recovery protocol included',
-    ],
-    aftercareNote: 'Daily SPF 50+ sun protection recommended once fully healed.',
-  },
-  {
-    id: '4',
-    number: '04',
+    id: '6',
+    number: '06',
     title: 'Solar Filigree',
     category: 'Ornamental',
     year: '2025',
@@ -170,62 +228,57 @@ export const PROJECTS: ProjectItem[] = [
     concept:
       'Frame posture and movement with architectural ink lace that feels weightless, centered, and tailored like fine jewelry.',
     technique:
-      'Laser-leveled symmetrical linework accented with airy micro-dotwork gradients fading gracefully across the shoulders.',
+      'Symmetrical linework accented with airy micro-dotwork gradients fading gracefully across the shoulders.',
     details: [
-      'Direct anatomical measurements & posture stencil trial',
+      'Direct silhouette measurements & posture stencil trial',
       'Micro-dotwork gradients & razor-fine linework',
       'Exclusive one-of-one design never repeated',
       'Complimentary botanical aftercare kit included',
     ],
     aftercareNote: 'Avoid tight straps, direct sun, and heavy steam for the first 10 days.',
   },
+];
+
+export const EDITORIAL_LOOKBOOK: EditorialLookbookItem[] = [
   {
-    id: '5',
-    number: '05',
-    title: 'Obsidian Serpent',
-    category: 'Blackwork',
-    year: '2025',
-    image: '/src/assets/images/tattoo_obsidian_serpent_1796336790364.jpg',
-    artist: 'Jenna',
-    placement: 'Shoulder & Scapula',
-    duration: '5.5 hrs · 1 session',
-    summary:
-      'A sinuous serpent sculpted with tight pepper-shaded scales and taut black curves that wrap organically across the shoulder.',
-    concept:
-      'Follow the natural arc of the shoulder blade to evoke quiet motion and sculptural relief without visual clutter.',
-    technique:
-      'Precision whip-shading paired with individually stippled scale texture for a rich, velvety grain.',
-    details: [
-      'Freehand-adjusted flow tailored to your natural posture',
-      'High-density whip-shading & stippled scale detail',
-      'Pure vegan carbon pigments',
-      'One-month healed check-in included',
-    ],
-    aftercareNote: 'Cleanse gently morning and night with fragrance-free pH-neutral soap for 14 days.',
+    id: 'sunlit-ink',
+    number: '01',
+    title: 'Sunlit Ink',
+    subtitle: 'Chest Portrait & Neck Geometry',
+    location: 'San Diego, CA',
+    image: '/assets/aistudio/image_08b50707.png',
   },
   {
-    id: '6',
-    number: '06',
-    title: 'Anatomical Study',
-    category: 'Micro-Realism',
-    year: '2024',
-    image: '/src/assets/images/tattoo_classic_sketch_1796336791745.jpg',
-    artist: 'Jenna',
-    placement: 'Inner Forearm',
-    duration: '5 hrs · 1 session',
-    summary:
-      'A dialogue between archival anatomical plates and gothic rose geometry, inked with steady line precision and whisper-soft stippling.',
-    concept:
-      'Unite the rigor of architectural drafting with the intimacy of antique sketchbook studies along the inner arm.',
-    technique:
-      'Fine 3RL outlines combined with airy stippling to carve depth while keeping the surrounding skin bright and breathable.',
-    details: [
-      'Preparatory study drawn from archival engraving references',
-      'Fine stippling & precision geometric alignment',
-      'Private appointment inside Quiet Giant San Diego',
-      'Complimentary touch-up if needed',
-    ],
-    aftercareNote: 'Light breathable hydration applied in thin layers for three weeks.',
+    id: 'coastal-study',
+    number: '02',
+    title: 'Coastal Study',
+    subtitle: 'Full-Body Ink & Canyon Light',
+    location: 'Pacific Coast',
+    image: '/assets/aistudio/image_849e2450.png',
+  },
+  {
+    id: 'quiet-shadow',
+    number: '03',
+    title: 'Quiet Shadow',
+    subtitle: 'Monochrome & Courtyard Palms',
+    location: 'North Park',
+    image: '/assets/aistudio/image_ccddc171.png',
+  },
+  {
+    id: 'teal-doorways',
+    number: '04',
+    title: 'Teal Doorways',
+    subtitle: 'San Diego Streets & Espresso',
+    location: 'San Diego, CA',
+    image: '/assets/aistudio/image_36f288c3.png',
+  },
+  {
+    id: 'water-and-roots',
+    number: '05',
+    title: 'Water & Roots',
+    subtitle: 'Hand Tattoos & Ancient Fig Trees',
+    location: 'Balboa Park',
+    image: '/assets/aistudio/image_00b4ea42.png',
   },
 ];
 
@@ -234,12 +287,12 @@ export const AGENCY_SERVICES: AgencyServiceItem[] = [
     number: '01',
     title: 'Fine Line',
     description:
-      'Surgical single-needle precision. Botanical compositions, editorial script, and timeless minimalism engineered to age cleanly for decades.',
-    capabilities: ['Single Needle', 'Botanical', 'Minimalism', 'Editorial Script'],
+      'Crisp single-needle linework. Botanical pieces, custom script, and effortless minimalism drawn to hold sharp for decades.',
+    capabilities: ['Single Needle', 'Botanical', 'Minimalism', 'Custom Script'],
     process: [
-      'Private consultation & placement study tailored to your anatomy',
-      'One-of-one original artwork calibrated to your skin tone and scale',
-      'Calm private-suite tattooing with REACH-certified vegan pigments',
+      'One-on-one vibe check & placement study tailored to your silhouette',
+      'One-of-one original artwork tuned to your skin tone and scale',
+      'Relaxed private-suite session using 100% vegan black ink',
     ],
     typicalRate: 'Starting at $250 · Half-Day $550',
   },
@@ -286,14 +339,14 @@ export const AGENCY_SERVICES: AgencyServiceItem[] = [
     number: '05',
     title: 'Custom & Cover-Ups',
     description:
-      'Full creative guidance for large multi-session concepts, artistic cover-ups, or thoughtful reworkings of existing tattoos.',
-    capabilities: ['Private Consult', 'Cover-Up', 'Large Scale', 'Reworks'],
+      'Full creative direction for multi-session concepts, artistic cover-ups, or thoughtful reworks of older ink.',
+    capabilities: ['Style Consult', 'Cover-Up', 'Large Scale', 'Reworks'],
     process: [
-      'In-person skin assessment or evaluation of your existing tattoo',
-      'Bespoke artistic direction and multi-session scheduling plan',
-      'Confidential private appointments at Quiet Giant San Diego',
+      'In-person placement check or review of your existing tattoo',
+      'Bespoke art direction and multi-session game plan',
+      'Private sessions inside Quiet Giant, San Diego',
     ],
-    typicalRate: 'Custom Quote · Complimentary Consultation',
+    typicalRate: 'Custom Quote · Free Style Check',
   },
 ];
 
@@ -301,17 +354,18 @@ export const ABOUT_STATS: StatItem[] = [
   { value: '2,400+', label: 'Signed Pieces' },
   { value: '08', label: 'Years Inking' },
   { value: '04', label: 'Resident Artists' },
-  { value: '100%', label: 'Sterile & Vegan' },
+  { value: '100%', label: 'Vegan Ink' },
 ];
 
 export const TEAM_MEMBERS: TeamMember[] = [
   {
     id: 'jenna',
     name: 'Jenna',
-    role: 'Founder · Fine Line & Botanical',
+    role: 'Founder · Fine Line & Blackwork',
     monogram: 'JN',
-    discipline: 'Single Needle & Botanical',
+    discipline: 'Custom Linework & Blackwork',
     variant: 'arch',
+    photo: '/assets/aistudio/image_08b50707.png',
   },
   {
     id: 'camille-laurent',
@@ -343,17 +397,17 @@ export const AGENCY_VALUES: ValueItem[] = [
   {
     title: 'One-of-One',
     description:
-      'No design is ever tattooed twice. Every piece is drawn exclusively for your anatomy, movement, and personal story.',
+      'No design is ever tattooed twice. Every piece is drawn from scratch for your silhouette, movement, and personal style.',
   },
   {
-    title: 'Clinical Hygiene',
+    title: 'Clean Craft',
     description:
-      'Hospital-grade single-use cartridges, vegan REACH-compliant inks, and medical sterilization protocols for every session.',
+      'Fresh single-use cartridges, 100% vegan black ink, and a spotless private setup for every single session.',
   },
   {
     title: 'Timeless',
     description:
-      'We engineer tattoos meant to stay crisp and legible decades from now—far beyond passing trends.',
+      'We design ink that looks iconic on day one and stays sharp and readable years down the road—far beyond passing trends.',
   },
 ];
 
